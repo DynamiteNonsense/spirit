@@ -225,6 +225,8 @@ const ModuleView = ({ module, completedSteps, dispatch }) => {
   const [stepIdx, setStepIdx] = useState(0);
   const [toast, setToast] = useState(null);
 
+  const steps = (module.isStub || !module.steps || module.steps.length === 0) ? [] : module.steps;
+
   useEffect(() => { setStepIdx(0); }, [module.id]);
 
   // Auto-complete theory/diagram steps
@@ -240,11 +242,9 @@ const ModuleView = ({ module, completedSteps, dispatch }) => {
     }
   }, [stepIdx, module.id]);
 
-  if (module.isStub || module.steps.length === 0) {
+  if (module.isStub || !module.steps || module.steps.length === 0) {
     return <StubModuleView module={module} />;
   }
-
-  const steps = module.steps;
   const step = steps[stepIdx];
   const stepKey = `${module.id}_${stepIdx}`;
   const alreadyDone = !!completedSteps[stepKey];

@@ -14,10 +14,10 @@ function reducer(state, action) {
       return { ...state, currentModuleId: action.moduleId, sidebarOpen: false };
     case 'COMPLETE_STEP': {
       const key = `${action.moduleId}_${action.stepIndex}`;
-      if (state.completedSteps[key] !== undefined) return state;
+      if (state.completedSteps[key] === true) return state;
       return {
         ...state,
-        completedSteps: { ...state.completedSteps, [key]: action.xp || 0 },
+        completedSteps: { ...state.completedSteps, [key]: true },
         xp: state.xp + (action.xp || 0),
       };
     }
